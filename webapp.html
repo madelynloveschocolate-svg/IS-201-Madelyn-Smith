@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A colorful five-try, four-letter word guessing game.">
+    <title>Word Puzzle</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #332451;
+            --purple: #7041c3;
+            --pink: #f04e98;
+            --tile: #fff;
+            --border: #d8cde9;
+            --correct: #25a878;
+            --present: #f2b632;
+            --absent: #776d86;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem;
+            background:
+                radial-gradient(ellipse at 10% 12%, rgba(255, 116, 179, 0.28), transparent 34%),
+                radial-gradient(ellipse at 90% 82%, rgba(91, 205, 217, 0.3), transparent 32%),
+                linear-gradient(145deg, #fff5fb, #f1eaff 55%, #e8faff);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        main {
+            width: min(100%, 440px);
+            margin: 0 auto;
+            padding: 1.75rem 1.25rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 18px 55px rgba(67, 45, 99, 0.15);
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .badge {
+            display: inline-block;
+            margin-bottom: 0.65rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            background: #ffe0ef;
+            color: #a22d6a;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--purple);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 8vw, 2.7rem);
+            line-height: 1.1;
+        }
+
+        .instructions {
+            margin: 0.65rem auto 1.3rem;
+            color: #66577d;
+            font-size: 0.94rem;
+        }
+
+        .board {
+            display: grid;
+            gap: 0.45rem;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .board-row {
+            display: grid;
+            grid-template-columns: repeat(4, 3.55rem);
+            gap: 0.45rem;
+        }
+
+        .tile {
+            display: grid;
+            width: 3.55rem;
+            height: 3.55rem;
+            place-items: center;
+            border: 2px solid var(--border);
+            border-radius: 11px;
+            background: var(--tile);
+            color: var(--ink);
+            font-size: 1.55rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: transform 120ms ease, background-color 160ms ease;
+        }
+
+        .tile.filled {
+            border-color: #a68ad1;
+            transform: scale(1.03);
+        }
+
+        .tile.correct,
+        .key.correct {
+            border-color: var(--correct);
+            background: var(--correct);
+            color: #fff;
+        }
+
+        .tile.present,
+        .key.present {
+            border-color: var(--present);
+            background: var(--present);
+            color: #3b2b08;
+        }
+
+        .tile.absent,
+        .key.absent {
+            border-color: var(--absent);
+            background: var(--absent);
+            color: #fff;
+        }
+
+        .status {
+            min-height: 1.5rem;
+            margin: 0 0 0.8rem;
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .keyboard {
+            display: grid;
+            gap: 0.42rem;
+            user-select: none;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .key {
+            min-width: 2rem;
+            height: 2.75rem;
+            padding: 0 0.25rem;
+            border: 0;
+            border-radius: 8px;
+            background: #e7dcf7;
+            color: #49356d;
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: 800;
+            transition: transform 100ms ease, filter 100ms ease;
+        }
+
+        .key:hover {
+            filter: brightness(0.96);
+            transform: translateY(-1px);
+        }
+
+        .key:focus-visible,
+        .play-again:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid #34204f;
+            outline-offset: 2px;
+        }
+
+        .key.action {
+            min-width: 3.5rem;
+            background: #d4c2f0;
+            font-size: 0.74rem;
+        }
+
+        .play-again {
+            margin-top: 1rem;
+            padding: 0.7rem 1.2rem;
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 800;
+            box-shadow: 0 5px 14px rgba(112, 65, 195, 0.22);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.65rem 1.1rem;
+            border: 2px solid var(--purple);
+            border-radius: 999px;
+            color: var(--purple);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            background: #f1eaff;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 370px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            main {
+                padding: 1.3rem 0.7rem;
+            }
+
+            .board-row {
+                grid-template-columns: repeat(4, 3.1rem);
+            }
+
+            .tile {
+                width: 3.1rem;
+                height: 3.1rem;
+            }
+
+            .key {
+                min-width: 1.7rem;
+                height: 2.5rem;
+                padding: 0 0.15rem;
+                font-size: 0.78rem;
+            }
+
+            .key.action {
+                min-width: 3rem;
+                font-size: 0.66rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <span class="badge">5 tries · 4 letters</span>
+        <h1>Word Puzzle</h1>
+        <p class="instructions">Guess the secret word in five tries. Green means right letter and place; gold means the letter is in the word, but in another place.</p>
+        <div class="board" id="board" role="grid" aria-label="Five rows of four letter tiles"></div>
+        <p class="status" id="status" aria-live="polite">Type a four-letter guess, then press Enter.</p>
+        <div class="keyboard" id="keyboard" aria-label="On-screen keyboard">
+            <div class="keyboard-row">
+                <button class="key" data-key="Q" type="button">Q</button>
+                <button class="key" data-key="W" type="button">W</button>
+                <button class="key" data-key="E" type="button">E</button>
+                <button class="key" data-key="R" type="button">R</button>
+                <button class="key" data-key="T" type="button">T</button>
+                <button class="key" data-key="Y" type="button">Y</button>
+                <button class="key" data-key="U" type="button">U</button>
+                <button class="key" data-key="I" type="button">I</button>
+                <button class="key" data-key="O" type="button">O</button>
+                <button class="key" data-key="P" type="button">P</button>
+            </div>
+            <div class="keyboard-row">
+                <button class="key" data-key="A" type="button">A</button>
+                <button class="key" data-key="S" type="button">S</button>
+                <button class="key" data-key="D" type="button">D</button>
+                <button class="key" data-key="F" type="button">F</button>
+                <button class="key" data-key="G" type="button">G</button>
+                <button class="key" data-key="H" type="button">H</button>
+                <button class="key" data-key="J" type="button">J</button>
+                <button class="key" data-key="K" type="button">K</button>
+                <button class="key" data-key="L" type="button">L</button>
+            </div>
+            <div class="keyboard-row">
+                <button class="key action" data-key="ENTER" type="button">Enter</button>
+                <button class="key" data-key="Z" type="button">Z</button>
+                <button class="key" data-key="X" type="button">X</button>
+                <button class="key" data-key="C" type="button">C</button>
+                <button class="key" data-key="V" type="button">V</button>
+                <button class="key" data-key="B" type="button">B</button>
+                <button class="key" data-key="N" type="button">N</button>
+                <button class="key" data-key="M" type="button">M</button>
+                <button class="key action" data-key="BACKSPACE" type="button" aria-label="Delete last letter">⌫</button>
+            </div>
+        </div>
+        <button class="play-again" id="play-again" type="button" hidden>Play again</button>
+        <div>
+            <a class="back-link" href="fromscratch.html">Back to Baltic Mission</a>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var answer = "KATY";
+            var maxGuesses = 5;
+            var board = document.getElementById("board");
+            var keyboard = document.getElementById("keyboard");
+            var status = document.getElementById("status");
+            var playAgain = document.getElementById("play-again");
+            var rows = [];
+            var currentGuess = "";
+            var currentRow = 0;
+            var finished = false;
+            var keyboardRank = { absent: 1, present: 2, correct: 3 };
+
+            function createBoard() {
+                board.textContent = "";
+                rows = [];
+
+                for (var rowIndex = 0; rowIndex < maxGuesses; rowIndex += 1) {
+                    var row = document.createElement("div");
+                    row.className = "board-row";
+                    row.setAttribute("role", "row");
+                    var tiles = [];
+
+                    for (var tileIndex = 0; tileIndex < answer.length; tileIndex += 1) {
+                        var tile = document.createElement("div");
+                        tile.className = "tile";
+                        tile.setAttribute("role", "gridcell");
+                        tile.setAttribute("aria-label", "Empty");
+                        row.appendChild(tile);
+                        tiles.push(tile);
+                    }
+
+                    board.appendChild(row);
+                    rows.push(tiles);
+                }
+            }
+
+            function updateCurrentRow() {
+                var tiles = rows[currentRow];
+
+                for (var index = 0; index < tiles.length; index += 1) {
+                    var letter = currentGuess[index] || "";
+                    tiles[index].textContent = letter;
+                    tiles[index].classList.toggle("filled", Boolean(letter));
+                    tiles[index].setAttribute("aria-label", letter || "Empty");
+                }
+            }
+
+            function evaluateGuess(guess) {
+                var result = ["absent", "absent", "absent", "absent"];
+                var remaining = {};
+
+                for (var index = 0; index < answer.length; index += 1) {
+                    if (guess[index] === answer[index]) {
+                        result[index] = "correct";
+                    } else {
+                        remaining[answer[index]] = (remaining[answer[index]] || 0) + 1;
+                    }
+                }
+
+                for (var guessIndex = 0; guessIndex < guess.length; guessIndex += 1) {
+                    if (result[guessIndex] === "correct") {
+                        continue;
+                    }
+
+                    if (remaining[guess[guessIndex]] > 0) {
+                        result[guessIndex] = "present";
+                        remaining[guess[guessIndex]] -= 1;
+                    }
+                }
+
+                return result;
+            }
+
+            function updateKeyboard(guess, results) {
+                for (var index = 0; index < guess.length; index += 1) {
+                    var key = keyboard.querySelector('[data-key="' + guess[index] + '"]');
+                    var previousRank = keyboardRank[key.dataset.state] || 0;
+                    var nextRank = keyboardRank[results[index]];
+
+                    if (nextRank > previousRank) {
+                        key.dataset.state = results[index];
+                        key.classList.remove("correct", "present", "absent");
+                        key.classList.add(results[index]);
+                    }
+                }
+            }
+
+            function setStatus(message) {
+                status.textContent = message;
+            }
+
+            function submitGuess() {
+                if (finished) {
+                    return;
+                }
+
+                if (currentGuess.length !== answer.length) {
+                    setStatus("Enter four letters before submitting.");
+                    return;
+                }
+
+                var guess = currentGuess;
+                var results = evaluateGuess(guess);
+                var tiles = rows[currentRow];
+
+                for (var index = 0; index < tiles.length; index += 1) {
+                    tiles[index].classList.remove("filled");
+                    tiles[index].classList.add(results[index]);
+                    tiles[index].setAttribute("aria-label", guess[index] + ", " + results[index]);
+                }
+
+                updateKeyboard(guess, results);
+                currentRow += 1;
+                currentGuess = "";
+
+                if (guess === answer) {
+                    finished = true;
+                    setStatus("You got it! Great guessing!");
+                    playAgain.hidden = false;
+                } else if (currentRow === maxGuesses) {
+                    finished = true;
+                    setStatus("Out of tries! The answer was " + answer + ".");
+                    playAgain.hidden = false;
+                } else {
+                    setStatus("Not quite. Try another four-letter word.");
+                    updateCurrentRow();
+                }
+            }
+
+            function handleKey(key) {
+                if (finished) {
+                    return;
+                }
+
+                if (key === "ENTER") {
+                    submitGuess();
+                } else if (key === "BACKSPACE") {
+                    currentGuess = currentGuess.slice(0, -1);
+                    updateCurrentRow();
+                } else if (/^[A-Z]$/.test(key) && currentGuess.length < answer.length) {
+                    currentGuess += key;
+                    updateCurrentRow();
+                }
+            }
+
+            keyboard.addEventListener("click", function (event) {
+                var button = event.target.closest("button[data-key]");
+                if (button) {
+                    handleKey(button.dataset.key);
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.ctrlKey || event.metaKey || event.altKey) {
+                    return;
+                }
+
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    handleKey("ENTER");
+                } else if (event.key === "Backspace") {
+                    event.preventDefault();
+                    handleKey("BACKSPACE");
+                } else if (/^[a-zA-Z]$/.test(event.key)) {
+                    handleKey(event.key.toUpperCase());
+                }
+            });
+
+            playAgain.addEventListener("click", function () {
+                currentGuess = "";
+                currentRow = 0;
+                finished = false;
+                playAgain.hidden = true;
+                keyboard.querySelectorAll(".key").forEach(function (key) {
+                    key.classList.remove("correct", "present", "absent");
+                    delete key.dataset.state;
+                });
+                setStatus("Type a four-letter guess, then press Enter.");
+                createBoard();
+            });
+
+            createBoard();
+        }());
+    </script>
+</body>
+</html>
