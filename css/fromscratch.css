@@ -1,0 +1,301 @@
+:root {
+    --ink: #20394a;
+    --muted: #647987;
+    --blue: #28708b;
+    --line: #dce6e9;
+    --paper: #ffffff;
+    --page: #f3f6f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-bottom: 5rem;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.hero {
+    padding: 3.75rem 1.25rem 4rem;
+    background:
+        linear-gradient(rgba(23, 56, 76, 0.72), rgba(40, 112, 139, 0.62)),
+        url("../assets/img/Eesti.JPG") center / cover no-repeat;
+    color: var(--paper);
+    text-align: center;
+}
+
+.hero p {
+    margin: 0 0 0.6rem;
+    color: #d5e8ed;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0.45rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.hero .subtitle {
+    margin: 0;
+    color: #e5eff2;
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+main {
+    width: min(100% - 2rem, 820px);
+    margin: 2rem auto 3rem;
+}
+
+.mission-card,
+.transfer-list > li {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 8px 24px rgba(32, 57, 74, 0.05);
+}
+
+.mission-card {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+}
+
+.section-label {
+    margin-bottom: 0.35rem;
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.mission-card h2,
+.transfer-section h2 {
+    margin-bottom: 1.2rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+
+.mission-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem 1.5rem;
+}
+
+.mission-info p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.mission-info strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--ink);
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.video-section {
+    margin-bottom: 2.5rem;
+}
+
+.video-section h2 {
+    margin-bottom: 1.2rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+
+.youtube-video {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+    box-shadow: 0 8px 24px rgba(32, 57, 74, 0.08);
+}
+
+.youtube-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.no-wrap {
+    white-space: nowrap;
+}
+
+.transfer-section > .section-label {
+    margin-bottom: 0.35rem;
+}
+
+.transfer-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding-left: 2rem;
+}
+
+.transfer-list > li {
+    margin-bottom: 0;
+    padding: 1.15rem 1.4rem;
+}
+
+.transfer-list > li::marker {
+    color: var(--blue);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.transfer-date {
+    margin-bottom: 0.8rem;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.transfer-list ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.transfer-list ul li {
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.transfer-list ul strong {
+    color: var(--ink);
+}
+
+.tableau-section {
+    margin-top: 2.5rem;
+}
+
+.tableau-section h2 {
+    margin-bottom: 1.2rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+
+.tableauPlaceholder {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 8px 24px rgba(32, 57, 74, 0.08);
+}
+
+.tableauPlaceholder img,
+.tableauPlaceholder object {
+    display: block;
+    width: 100%;
+}
+
+.back-navigation {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.page-anchor {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    background: var(--blue);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+    background: #17384c;
+    color: var(--paper);
+    text-decoration: none;
+}
+
+footer {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    padding: 1.25rem 1rem 2rem;
+    background: linear-gradient(135deg, #17384c, #28708b);
+    border-top: 0;
+    color: var(--paper);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .hero {
+        padding: 3rem 1rem;
+    }
+
+    .mission-card,
+    .transfer-list > li {
+        padding: 1rem;
+    }
+
+    .transfer-list {
+        padding-left: 1.7rem;
+    }
+}
+.transfer-list > li::after {
+    display: block;
+    clear: both;
+    content: "";
+}
+
+.transfer-photo {
+    float: right;
+    width: 180px;
+    height: 140px;
+    margin: 0 0 1rem 1.25rem;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 520px) {
+    .transfer-photo {
+        float: none;
+        width: 100%;
+        max-width: 32rem;
+        height: auto;
+        margin: 0 0 1rem;
+    }
+}
